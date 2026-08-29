@@ -16,9 +16,12 @@ test('api products return image paths that resolve to existing local assets', as
   for (const product of products) {
     const imagePath = product.image || product.photos?.[0];
     assert.ok(imagePath, `missing image path for product ${product.id}`);
-    assert.equal(imagePath.startsWith('/'), false, `image path should be relative: ${imagePath}`);
 
-    const absoluteAssetPath = path.join(__dirname, '..', 'public', imagePath);
-    assert.equal(fs.existsSync(absoluteAssetPath), true, `asset does not exist: ${absoluteAssetPath}`);
+    const allImagePaths = [imagePath, ...(product.photos || [])];
+    for (const entry of allImagePaths) {
+      assert.equal(entry.startsWith('/'), false, `image path should be relative: ${entry}`);
+      const absoluteAssetPath = path.join(__dirname, '..', 'public', entry);
+      assert.equal(fs.existsSync(absoluteAssetPath), true, `asset does not exist: ${absoluteAssetPath}`);
+    }
   }
 });
