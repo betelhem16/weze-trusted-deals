@@ -73,7 +73,7 @@
       .mini-metric { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, #f8fafc, #f3f7ff); margin-bottom: 14px; }
       .mini-metric strong { font-size: 1.4rem; }
       .mini-metric span { color: var(--muted); }
-      .hero-image { height: 240px; border-radius: 22px; background: url('/assets/hero-phones.svg') center/cover no-repeat; margin-bottom: 18px; border: 1px solid rgba(148,163,184,0.25); }
+      .hero-image { height: 240px; border-radius: 22px; background: url('assets/hero-phones.svg') center/cover no-repeat; margin-bottom: 18px; border: 1px solid rgba(148,163,184,0.25); }
       .section-header { display: flex; justify-content: space-between; align-items: center; margin: 36px 0 18px; }
       .section-header h2 { margin: 0; font-size: clamp(1.6rem, 2vw, 2.1rem); }
       .filter-badges { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -386,7 +386,7 @@
       }
 
       function getProductImage(product) {
-        return product.image || product.photos?.[0] || '/assets/iphone-13.svg';
+        return product.image || product.photos?.[0] || 'assets/iphone-13.svg';
       }
 
       function renderCart() {
@@ -574,4 +574,3 @@
       loadProducts();
     </script>
   </body>
-

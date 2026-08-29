@@ -87,7 +87,7 @@
       .mini-metric strong { font-size: 1.5rem; }
       .badge { display: inline-block; background: #eaf8ff; border-radius: 999px; padding: 5px 8px; font-size: 11px; color: #09598f; font-weight: 800; }
       .hero-image {
-        height: 240px; border-radius: 22px; background: url('/assets/hero-phones.svg') center/cover no-repeat;
+        height: 240px; border-radius: 22px; background: url('assets/hero-phones.svg') center/cover no-repeat;
         border: 1px solid rgba(148, 163, 184, 0.25);
       }
       .section-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 36px 0 18px; }
@@ -329,7 +329,7 @@
       }
 
       function getProductImage(product) {
-        return product.image || product.photos?.[0] || '/assets/iphone-13.svg';
+        return product.image || product.photos?.[0] || 'assets/iphone-13.svg';
       }
 
       function renderCart() {
