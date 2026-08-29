@@ -1,0 +1,36 @@
+<svg width="900" height="640" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" x2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="640" rx="40" fill="#e0f2fe"/>
+  <circle cx="730" cy="140" r="110" fill="#bfdbfe" opacity="0.7"/>
+  <rect x="96" y="122" width="170" height="330" rx="32" fill="url(#g1)"/>
+  <rect x="116" y="148" width="130" height="280" rx="16" fill="#e2e8f0" opacity="0.2"/>
+  <rect x="370" y="90" width="180" height="360" rx="36" fill="url(#g2)"/>
+  <rect x="392" y="116" width="136" height="312" rx="20" fill="#ecfeff" opacity="0.28"/>
+  <rect x="594" y="160" width="160" height="300" rx="30" fill="url(#g3)"/>
+  <rect x="614" y="186" width="120" height="250" rx="18" fill="#fff7ed" opacity="0.28"/>
+  <rect x="126" y="170" width="110" height="180" rx="18" fill="#f8fafc"/>
+  <rect x="404" y="152" width="104" height="190" rx="18" fill="#f0fdf4"/>
+  <rect x="628" y="208" width="92" height="160" rx="18" fill="#ffedd5"/>
+  <circle cx="180" cy="192" r="18" fill="#0f172a" opacity="0.72"/>
+  <circle cx="454" cy="180" r="18" fill="#0f172a" opacity="0.72"/>
+  <circle cx="678" cy="225" r="18" fill="#0f172a" opacity="0.72"/>
+  <rect x="142" y="306" width="78" height="10" rx="5" fill="#94a3b8"/>
+  <rect x="420" y="314" width="72" height="10" rx="5" fill="#86efac"/>
+  <rect x="642" y="334" width="64" height="10" rx="5" fill="#fdba74"/>
+  <path d="M250 188L345 168L345 500L250 468Z" fill="#dbeafe" opacity="0.7"/>
+  <path d="M560 250L592 234L592 456L560 470Z" fill="#dcfce7" opacity="0.7"/>
+  <text x="322" y="530" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#0f172a">WEZE verified</text>
+</svg>

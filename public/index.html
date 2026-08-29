@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEZE | Trusted Phone Deals</title>
+    <style>
+      :root {
+        --bg: #f3f7ff;
+        --panel: rgba(255,255,255,0.92);
+        --panel-alt: #f8fbff;
+        --line: #dfe9f5;
+        --text: #122236;
+        --muted: #5c6d85;
+        --primary: #0f172a;
+        --primary-soft: #e6edf9;
+        --accent: #31b478;
+        --accent-soft: #eafaf2;
+        --warning: #f59e0b;
+        --danger: #dc2626;
+        --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        background: #e9eef5;
+        color: var(--text);
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      button, input, select { font: inherit; }
+      .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 60px; }
+      .topbar {
+        display: flex; justify-content: space-between; align-items: center;
+        background: rgba(255,255,255,0.82); backdrop-filter: blur(12px);
+        padding: 16px 20px; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+        position: sticky; top: 12px; z-index: 9;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.04em; }
+      .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #0f172a, #254a8b); color: white; font-size: 20px; box-shadow: 0 12px 20px rgba(15,23,42,0.18); }
+      .nav { display: flex; gap: 18px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+      .nav a { padding: 8px 10px; border-radius: 10px; }
+      .nav a:hover { background: var(--panel-alt); color: var(--text); }
+      .cta, .primary-btn, .ghost-btn, .secondary, .danger-btn {
+        border: none; border-radius: 12px; padding: 12px 16px; font-weight: 800; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .cta, .primary-btn {
+        background: linear-gradient(135deg, #f3f4f6 0%, #dfe7f5 100%);
+        color: #0f172a;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+      }
+      .secondary { background: var(--primary-soft); color: var(--primary); }
+      .ghost-btn {
+        background: linear-gradient(135deg, #edf3ff, #e6eefb);
+        color: var(--primary);
+        box-shadow: inset 0 0 0 1px rgba(96, 125, 180, 0.15);
+      }
+      .danger-btn { background: rgba(220,38,38,0.12); color: var(--danger); }
+      .cta:hover, .primary-btn:hover, .secondary:hover, .ghost-btn:hover, .danger-btn:hover { transform: translateY(-2px); }
+      .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; margin-top: 28px; align-items: stretch; }
+      .hero-copy, .hero-panel, .product-card, .flow-card, .panel, .checkout-panel, .admin-card, .merchant-card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+      .hero-copy { padding: 38px 30px; }
+      .kicker { display: inline-block; padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: #0f8c5b; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+      h1 { font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.04; margin: 18px 0 14px; }
+      .lead { color: var(--muted); font-size: 1.05rem; max-width: 600px; line-height: 1.7; }
+      .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+      .trust-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+      .pill { background: var(--panel-alt); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; color: var(--muted); font-size: 13px; }
+      .hero-panel { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+      .mini-metric { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, #f8fafc, #f3f7ff); margin-bottom: 14px; }
+      .mini-metric strong { font-size: 1.4rem; }
+      .mini-metric span { color: var(--muted); }
+      .hero-image { height: 240px; border-radius: 22px; background: url('/assets/hero-phones.svg') center/cover no-repeat; margin-bottom: 18px; border: 1px solid rgba(148,163,184,0.25); }
+      .section-header { display: flex; justify-content: space-between; align-items: center; margin: 36px 0 18px; }
+      .section-header h2 { margin: 0; font-size: clamp(1.6rem, 2vw, 2.1rem); }
+      .filter-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filter-badges span { display: inline-block; padding: 8px 12px; border-radius: 999px; background: var(--panel-alt); border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
+      .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+      .product-card {
+        overflow: hidden;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        transition: transform 0.22s ease;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+      }
+      .product-image {
+        height: 260px;
+        background: linear-gradient(135deg, #a9d9ef 0%, #dfe8f4 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+        border-radius: 24px;
+        box-shadow: 0 18px 32px rgba(15,23,42,0.08);
+      }
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        filter: saturate(1.18) contrast(1.12) brightness(1.04);
+        position: relative;
+        z-index: 1;
+      }
+      .product-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(15,23,42,0.04));
+      }
+      .product-visual {
+        position: absolute;
+        left: 22px;
+        bottom: 18px;
+        z-index: 2;
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(15,23,42,0.08);
+        color: #0f172a;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .product-info { padding: 12px 6px 0; }
+      .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .badge { display: inline-block; background: #eaf8ff; border-radius: 999px; padding: 5px 10px; font-size: 11px; color: #09598f; font-weight: 800; }
+      .rating { color: var(--warning); font-weight: 700; font-size: 13px; }
+      h3 { margin: 0 0 8px; font-size: 1.25rem; }
+      .product-description { min-height: 42px; color: var(--muted); line-height: 1.6; margin: 0 0 16px; }
+      .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      .price { font-size: 1.6rem; font-weight: 800; }
+      .condition { font-size: 12px; color: var(--muted); background: #f3f4f6; border-radius: 999px; padding: 6px 9px; }
+      .card-actions { display: flex; gap: 10px; align-items: center; }
+      .card-actions button { flex: 1; border: none; border-radius: 12px; padding: 11px 12px; font-weight: 700; cursor: pointer; }
+      .ghost-btn { background: var(--primary-soft); color: var(--primary); }
+      .flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+      .flow-card { padding: 22px 18px; }
+      .step { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; font-weight: 800; margin-bottom: 12px; }
+      .flow-card h4 { margin: 0 0 8px; }
+      .flow-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+      .dashboard-grid, .checkout-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; margin-top: 28px; }
+      .panel, .checkout-panel, .admin-card, .merchant-card { padding: 20px; }
+      .metric-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+      .metric-box { border: 1px solid var(--line); background: #f8fafc; border-radius: 16px; padding: 16px; }
+      .metric-box small { color: var(--muted); display: block; }
+      .metric-box strong { font-size: 1.5rem; display: block; margin-top: 8px; }
+      .table-wrap { overflow: auto; margin-top: 18px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+      th { color: var(--muted); }
+      .status-pill { display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .status-real { background: #dcfce7; color: #166534; }
+      .status-review { background: #fef3c7; color: #92400e; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      .form-grid input, .form-grid select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: white; }
+      .checkout-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .checkout-item:last-child { border-bottom: none; }
+      .totals { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .row { display: flex; justify-content: space-between; margin: 8px 0; color: var(--muted); }
+      .row.total { color: var(--text); font-size: 1.2rem; font-weight: 800; }
+      .backend-panel { margin-top: 36px; padding: 20px; background: #111827; border-radius: 24px; color: white; box-shadow: var(--shadow); }
+      .backend-panel h3 { margin-top: 0; }
+      .json-box { margin-top: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #dfe7f4; border-radius: 16px; padding: 18px; min-height: 120px; white-space: pre-wrap; overflow-x: auto; }
+      .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); display: grid; place-items: center; padding: 20px; z-index: 50; }
+      .modal.hidden { display: none; }
+      .modal-card { width: min(760px, 100%); background: white; border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+      .modal-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 16px; }
+      .modal-header h3 { margin: 0 0 10px; font-size: clamp(1.6rem, 2vw, 2.3rem); }
+      .close-btn { border: none; background: #eef2f7; width: 38px; height: 38px; border-radius: 12px; font-size: 1.4rem; cursor: pointer; }
+      .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .modal-visual {
+        min-height: 220px;
+        border-radius: 18px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #0f172a, #2563eb);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+      }
+      .modal-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(1.12) contrast(1.1);
+      }
+      .modal-details p { color: var(--muted); line-height: 1.7; }
+      .detail-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 8px; }
+      .detail-list li { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+      .modal-actions { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+      @media (max-width: 900px) { .hero, .dashboard-grid, .checkout-layout, .modal-grid { grid-template-columns: 1fr; } .flow-grid { grid-template-columns: 1fr 1fr; } .metric-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 620px) { .topbar { flex-wrap: wrap; } .nav { width: 100%; justify-content: center; } .flow-grid, .metric-row, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">W</div>
+          <span>WEZE</span>
+        </div>
+        <nav class="nav">
+          <a href="#inventory">Inventory</a>
+          <a href="#checkout">Cart</a>
+        </nav>
+        <button class="cta" id="browse-now">Buy with escrow</button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="kicker">Addis Ababa pilot</span>
+          <h1>Trustworthy phone commerce for Ethiopia’s next wave.</h1>
+          <p class="lead">
+            WEZE brings escrow, AI-backed device verification, and QR-tracked authenticity into one trusted buying experience for used and refurbished smartphones.
+          </p>
+          <div class="hero-actions">
+            <button class="cta" id="browse-listings">Browse listings</button>
+          </div>
+          <div class="trust-row">
+            <span class="pill">📍 Addis only</span>
+            <span class="pill">🔒 Escrow-led</span>
+            <span class="pill">🤖 AI authenticity</span>
+            <span class="pill">✅ Verified QR</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="mini-metric">
+            <div>
+              <span>Verified phones</span><br />
+              <strong>2,184</strong>
+            </div>
+            <div class="badge">+12% this month</div>
+          </div>
+          <div class="hero-image"></div>
+          <div class="mini-metric">
+            <div>
+              <span>Escrow security</span><br />
+              <strong>100%</strong>
+            </div>
+            <div class="badge">Pilot monitored</div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="section-header" id="inventory">
+        <h2>Featured device inventory</h2>
+        <div class="filter-badges">
+          <span>Sealed</span>
+          <span>Unsealed</span>
+          <span>AI Verified</span>
+          <span>QR Authenticated</span>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="section-header">
+        <h2>How WEZE works</h2>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="step">1</div>
+          <h4>Merchant registers</h4>
+          <p>National ID, TIN, and shop details are verified before a merchant can list devices.</p>
+        </div>
+        <div class="flow-card">
+          <div class="step">2</div>
+          <h4>AI device check</h4>
+          <p>Each phone receives a genuine-or-fake verdict, authenticity score, and QR-linked verification status.</p>
+        </div>
+        <div class="flow-card">
+          <div class="step">3</div>
+          <h4>Escrow & hub audit</h4>
+          <p>Funds are held until the physical device passes the Addis hub inspection and OTP handoff.</p>
+        </div>
+        <div class="flow-card">
+          <div class="step">4</div>
+          <h4>Buyer release</h4>
+          <p>Only after delivery confirmation does the seller receive the release and holdback settlement.</p>
+        </div>
+      </div>
+
+      <div class="checkout-layout" id="checkout">
+        <div class="checkout-panel panel">
+          <div class="section-header">
+            <h2>Cart and checkout</h2>
+          </div>
+          <div id="checkout-items">
+            <p style="color: var(--muted);">Your cart is empty. Add a device to begin escrow checkout.</p>
+          </div>
+          <div class="totals">
+            <div class="row"><span>Subtotal</span><strong id="subtotal">ETB 0</strong></div>
+            <div class="row"><span>Escrow hold</span><strong id="escrow-fee">ETB 0</strong></div>
+            <div class="row total"><span>Total</span><strong id="grand-total">ETB 0</strong></div>
+            <button class="cta" style="width:100%; margin-top: 12px;" id="checkout-button">Complete escrow checkout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="backend-panel" id="trade-flow">
+        <h3>Live demo output</h3>
+        <div class="json-box" id="result">Loading demo data...</div>
+      </div>
+    </div>
+
+    <div id="product-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <div class="badge" id="modal-badge">Verified</div>
+            <h3 id="modal-title">Product title</h3>
+          </div>
+          <button class="close-btn" type="button" id="close-modal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-grid">
+          <div class="modal-visual" id="modal-visual">PHONE</div>
+          <div class="modal-details">
+            <div class="price-row">
+              <div class="price" id="modal-price">ETB 0</div>
+              <span class="condition" id="modal-condition">Good</span>
+            </div>
+            <p id="modal-description"></p>
+            <ul class="detail-list">
+              <li id="modal-imei">IMEI: —</li>
+              <li id="modal-status">Status: live</li>
+              <li id="modal-seal">Seal status: sealed</li>
+              <li id="modal-ai">AI verdict: —</li>
+              <li id="modal-qr">QR verified: —</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary" type="button" id="modal-close">Close</button>
+          <button class="primary-btn" type="button" id="modal-buy">Buy with escrow</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const productGrid = document.getElementById('product-grid');
+      const resultBox = document.getElementById('result');
+      const cartRoot = document.getElementById('checkout-items');
+      const subtotalEl = document.getElementById('subtotal');
+      const escrowFeeEl = document.getElementById('escrow-fee');
+      const grandTotalEl = document.getElementById('grand-total');
+      const modal = document.getElementById('product-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalPrice = document.getElementById('modal-price');
+      const modalCondition = document.getElementById('modal-condition');
+      const modalDescription = document.getElementById('modal-description');
+      const modalVisual = document.getElementById('modal-visual');
+      const modalImei = document.getElementById('modal-imei');
+      const modalStatus = document.getElementById('modal-status');
+      const modalSeal = document.getElementById('modal-seal');
+      const modalAi = document.getElementById('modal-ai');
+      const modalQr = document.getElementById('modal-qr');
+      const modalBuy = document.getElementById('modal-buy');
+      const closeModalButtons = [document.getElementById('close-modal'), document.getElementById('modal-close')];
+      const cart = [];
+      let catalog = [];
+
+      function formatPrice(value) {
+        return 'ETB ' + Number(value).toLocaleString();
+      }
+
+      function getShortLabel(title) {
+        return title.split(' ').slice(0, 2).map((word) => word[0]).join('').slice(0, 3).toUpperCase() || 'PHONE';
+      }
+
+      function getVisualStyle(product) {
+        const palette = product.palette || ['#2563eb', '#0f172a'];
+        return `background: linear-gradient(135deg, ${palette[0]}, ${palette[1]});`;
+      }
+
+      function getProductImage(product) {
+        return product.image || product.photos?.[0] || '/assets/iphone-13.svg';
+      }
+
+      function renderCart() {
+        if (!cart.length) {
+          cartRoot.innerHTML = '<p style="color: var(--muted);">Your cart is empty. Add a device to begin escrow checkout.</p>';
+          subtotalEl.textContent = 'ETB 0';
+          escrowFeeEl.textContent = 'ETB 0';
+          grandTotalEl.textContent = 'ETB 0';
+          return;
+        }
+
+        const subtotal = cart.reduce((sum, item) => sum + Number(item.price), 0);
+        const escrowFee = Math.round(subtotal * 0.015);
+        const total = subtotal + escrowFee;
+
+        cartRoot.innerHTML = cart.map((item) => `
+          <div class="checkout-item">
+            <div>
+              <strong>${item.title}</strong><br />
+              <span style="color: var(--muted); font-size: 12px;">${item.aiVerdict}</span>
+            </div>
+            <div style="text-align:right;">
+              <strong>${formatPrice(item.price)}</strong><br />
+              <button class="danger-btn" type="button" data-cart-remove="${item.id}" style="margin-top: 8px; padding: 8px 10px;">Remove</button>
+            </div>
+          </div>
+        `).join('');
+
+        subtotalEl.textContent = formatPrice(subtotal);
+        escrowFeeEl.textContent = formatPrice(escrowFee);
+        grandTotalEl.textContent = formatPrice(total);
+
+        document.querySelectorAll('[data-cart-remove]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const id = button.getAttribute('data-cart-remove');
+            const index = cart.findIndex((item) => item.id === id);
+            if (index >= 0) {
+              cart.splice(index, 1);
+              renderCart();
+            }
+          });
+        });
+      }
+
+      function openProductModal(product) {
+        modalTitle.textContent = product.title;
+        modalBadge.textContent = product.badge || 'Verified';
+        modalPrice.textContent = formatPrice(product.price);
+        modalCondition.textContent = product.condition;
+        modalDescription.textContent = product.description;
+        modalVisual.innerHTML = `<img src="${getProductImage(product)}" alt="${product.title}" />`;
+        modalVisual.style = getVisualStyle(product);
+        modalImei.textContent = `IMEI: ${product.imei}`;
+        modalStatus.textContent = `Status: ${product.status}`;
+        modalSeal.textContent = `Seal status: ${product.seal_status}`;
+        modalAi.textContent = `AI verdict: ${product.aiVerdict || 'Verified genuine device'}`;
+        modalQr.textContent = `QR verified: ${product.qrCode || 'WEZE-VERIFY-001'}`;
+        modalBuy.dataset.productId = product.id;
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeProductModal() {
+        modal.classList.add('hidden');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderProduct(product) {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-image" style="${getVisualStyle(product)}">
+            <img src="${getProductImage(product)}" alt="${product.title}" />
+            <div class="product-visual"><span>${getShortLabel(product.title)}</span></div>
+          </div>
+          <div class="product-info">
+            <div class="meta-row">
+              <span class="badge">${product.badge || 'Verified'}</span>
+              <span class="rating">★ ${product.rating || 4.8}</span>
+            </div>
+            <h3>${product.title}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="price-row">
+              <div class="price">${formatPrice(product.price)}</div>
+              <span class="condition">${product.condition}</span>
+            </div>
+            <div class="card-actions">
+              <button class="ghost-btn" type="button" data-role="details" data-id="${product.id}">View details</button>
+              <button class="primary-btn" type="button" data-role="buy" data-id="${product.id}">Buy with escrow</button>
+            </div>
+          </div>
+        `;
+
+        const detailsButton = card.querySelector('[data-role="details"]');
+        const buyButton = card.querySelector('[data-role="buy"]');
+
+        detailsButton.addEventListener('click', () => openProductModal(product));
+        buyButton.addEventListener('click', () => {
+          const item = catalog.find((entry) => entry.id === product.id);
+          if (!item) return;
+          cart.push({
+            id: item.id,
+            title: item.title,
+            price: item.price,
+            aiVerdict: item.aiVerdict,
+            qrCode: item.qrCode
+          });
+          renderCart();
+          resultBox.textContent = JSON.stringify({ message: 'Added to cart', product: item.title, escrow: 'held_until_hub_verified' }, null, 2);
+        });
+
+        return card;
+      }
+
+      async function loadProducts() {
+        const response = await fetch('/api/products');
+        const products = await response.json();
+        catalog = products;
+
+        if (!products.length) {
+          resultBox.textContent = 'No seeded products found. The product catalog is empty.';
+          return;
+        }
+
+        productGrid.innerHTML = '';
+        products.forEach((product) => productGrid.appendChild(renderProduct(product)));
+        resultBox.textContent = JSON.stringify({
+          app: 'WEZE demo storefront',
+          inventory_count: products.length,
+          sample_product: products[0].title,
+          escrow_mode: 'held_until_hub_verified',
+          ai_verdict: products[0].aiVerdict
+        }, null, 2);
+      }
+
+      modalBuy.addEventListener('click', async () => {
+        const product = catalog.find((item) => item.id === modalBuy.dataset.productId);
+        if (!product) return;
+
+        cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          aiVerdict: product.aiVerdict,
+          qrCode: product.qrCode
+        });
+        renderCart();
+        closeProductModal();
+        resultBox.textContent = JSON.stringify({ message: 'Added to cart from modal', product: product.title, escrow: 'held_until_hub_verified' }, null, 2);
+      });
+
+      closeModalButtons.forEach((button) => button.addEventListener('click', closeProductModal));
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          closeProductModal();
+        }
+      });
+
+      document.getElementById('checkout-button').addEventListener('click', async () => {
+        if (!cart.length) {
+          resultBox.textContent = JSON.stringify({ error: 'Cart is empty. Add a device before checkout.' }, null, 2);
+          return;
+        }
+
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cart })
+        });
+
+        const data = await response.json();
+        resultBox.textContent = JSON.stringify({ message: 'Escrow checkout completed', ...data }, null, 2);
+        cart.length = 0;
+        renderCart();
+      });
+
+      document.getElementById('browse-now').addEventListener('click', () => {
+        document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('browse-listings').addEventListener('click', () => {
+        document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      renderCart();
+      loadProducts();
+    </script>
+  </body>
+

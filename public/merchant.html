@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEZE Merchant Dashboard</title>
+    <style>
+      :root {
+        --bg: #f3f7ff;
+        --panel: rgba(255, 255, 255, 0.92);
+        --panel-alt: #f8fbff;
+        --line: #dfe9f5;
+        --text: #122236;
+        --muted: #5c6d85;
+        --primary: #0f172a;
+        --primary-soft: #e6edf9;
+        --accent: #31b478;
+        --accent-soft: #eafaf2;
+        --warning: #f59e0b;
+        --danger: #dc2626;
+        --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; background: radial-gradient(circle at top left, rgba(64,120,255,0.08), transparent 25%), linear-gradient(180deg, #eef5ff 0%, var(--bg) 100%); color: var(--text); }
+      .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 60px; }
+      .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; background: rgba(255,255,255,0.82); border:1px solid var(--line); border-radius:18px; padding:16px 20px; box-shadow: var(--shadow); position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(12px); }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:0.04em; }
+      .logo { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background: linear-gradient(135deg,#0f172a,#254a8b); color:#fff; box-shadow: 0 12px 20px rgba(15,23,42,0.18); }
+      .nav { display:flex; gap:16px; color:var(--muted); flex-wrap:wrap; }
+      .nav a { padding:8px 10px; border-radius:10px; }
+      .nav a:hover { background: var(--panel-alt); color: var(--text); }
+      .primary-btn, .secondary-btn, .ghost-btn { border:none; border-radius:12px; padding:11px 16px; font-weight:700; cursor:pointer; transition: transform 0.2s ease; }
+      .primary-btn { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white; box-shadow: 0 12px 20px rgba(15,23,42,0.18); }
+      .secondary-btn { background: var(--primary-soft); color: var(--primary); }
+      .ghost-btn { background: #f3f4f6; color: var(--text); }
+      .primary-btn:hover, .secondary-btn:hover, .ghost-btn:hover { transform: translateY(-1px); }
+      .hero { margin-top: 28px; display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+      .panel { background: var(--panel); border:1px solid var(--line); border-radius:24px; padding: 22px; box-shadow: var(--shadow); }
+      .kicker { display:inline-block; padding:8px 12px; border-radius:999px; background: var(--accent-soft); color: #0f8c5b; font-size:12px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; }
+      h1 { font-size: clamp(2.2rem, 3vw, 3.3rem); margin: 16px 0 14px; }
+      .lead { color: var(--muted); line-height: 1.7; }
+      .metrics { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; margin-top: 20px; }
+      .metric-box { border:1px solid var(--line); background:#f8fafc; border-radius:16px; padding:16px; }
+      .metric-box small { color:var(--muted); display:block; }
+      .metric-box strong { display:block; font-size:1.5rem; margin-top:8px; }
+      .tier-grid { margin-top: 28px; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+      .tier { border:1px solid var(--line); border-radius:20px; padding:20px; background:linear-gradient(180deg, #ffffff, #f8fbff); }
+      .tier h3 { margin: 10px 0 8px; }
+      .tier p { color: var(--muted); line-height:1.6; }
+      .tag { display:inline-block; padding:6px 10px; border-radius:999px; background:#edf3ff; color:#3d5af0; font-size:11px; font-weight:800; }
+      .form-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .form-grid input, .form-grid select, .form-grid textarea { width:100%; padding: 12px 14px; border:1px solid var(--line); border-radius:12px; background:white; }
+      textarea { min-height: 120px; }
+      .section-header { display:flex; justify-content:space-between; align-items:center; margin: 34px 0 18px; }
+      .section-header h2 { margin:0; }
+      .table-wrap { overflow:auto; }
+      table { width:100%; border-collapse: collapse; }
+      th, td { text-align:left; padding:12px 10px; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); }
+      .status-pill { display:inline-block; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+      .status-live { background:#dcfce7; color:#166534; }
+      .status-review { background:#fef3c7; color:#92400e; }
+      .status-pending { background:#e0f2fe; color:#075985; }
+      @media (max-width: 900px) { .hero, .metrics, .tier-grid, .form-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand"><div class="logo">W</div><span>WEZE</span></div>
+        <nav class="nav">
+          <a href="/index.html">Home</a>
+          <a href="/buyer.html">Buyer</a>
+          <a href="/merchant.html">Merchant</a>
+          <a href="/admin.html">Admin</a>
+        </nav>
+        <button class="primary-btn" onclick="window.location.href='/buyer.html'">Open buyer view</button>
+      </header>
+
+      <section class="hero">
+        <div class="panel">
+          <span class="kicker">Merchant operations</span>
+          <h1>Seller trust grows by tier, not by guesswork.</h1>
+          <p class="lead">New merchants start under a stricter verification path. Once they meet business requirements, they can move into lower-friction direct-shipment flows with escrow security.</p>
+          <div class="metrics">
+            <div class="metric-box"><small>Active merchants</small><strong>14</strong></div>
+            <div class="metric-box"><small>Tier 1 items</small><strong>23</strong></div>
+            <div class="metric-box"><small>Tier 2 items</small><strong>71</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Verification tiers</h3>
+          <div class="tier-grid" style="margin-top: 12px;">
+            <div class="tier">
+              <span class="tag">Tier 1</span>
+              <h3>Bronze</h3>
+              <p>All items must go through the WEZE Hub for physical inspection before release.</p>
+            </div>
+            <div class="tier">
+              <span class="tag">Tier 2</span>
+              <h3>Silver</h3>
+              <p>Business registration and address verification allow direct-shipment to customer with escrow hold.</p>
+            </div>
+            <div class="tier">
+              <span class="tag">Tier 3</span>
+              <h3>Gold</h3>
+              <p>Future merchant level for recurring compliance, packaging proof, and stronger trust history.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2>List a device</h2>
+      </div>
+
+      <div class="panel">
+        <form id="listing-form">
+          <div class="form-grid">
+            <input name="title" placeholder="Device title" required />
+            <input name="price" type="number" placeholder="Price (ETB)" required />
+            <input name="condition" placeholder="Condition" required />
+            <select name="seal_status">
+              <option value="sealed">Sealed</option>
+              <option value="unsealed">Unsealed</option>
+            </select>
+            <input name="imei" placeholder="IMEI / serial" required />
+            <select name="tier">
+              <option value="Tier 1">Tier 1: Bronze</option>
+              <option value="Tier 2">Tier 2: Silver</option>
+            </select>
+            <textarea name="description" placeholder="Product description"></textarea>
+            <textarea name="proof" placeholder="Packaging video proof / notes"></textarea>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="primary-btn" type="submit">Submit for review</button>
+            <button class="secondary-btn" type="button">Upload packaging proof</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section-header">
+        <h2>Merchant inventory</h2>
+      </div>
+
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Tier</th>
+              <th>Price</th>
+              <th>Proof</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="merchant-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('listing-form');
+      const table = document.getElementById('merchant-table');
+      const rows = [
+        { title: 'iPhone 13 128GB', tier: 'Tier 1', price: 24900, proof: 'Packaging video uploaded', status: 'pending' },
+        { title: 'Samsung S23', tier: 'Tier 2', price: 26800, proof: 'QR seal active', status: 'live' },
+        { title: 'Google Pixel 8', tier: 'Tier 2', price: 23100, proof: 'Delivery proof captured', status: 'review' }
+      ];
+      function statusClass(status) {
+        if (status === 'live') return 'status-live';
+        if (status === 'review') return 'status-review';
+        return 'status-pending';
+      }
+      table.innerHTML = rows.map((row) => `
+        <tr>
+          <td>${row.title}</td>
+          <td>${row.tier}</td>
+          <td>ETB ${Number(row.price).toLocaleString()}</td>
+          <td>${row.proof}</td>
+          <td><span class="status-pill ${statusClass(row.status)}">${row.status}</span></td>
+        </tr>
+      `).join('');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const payload = Object.fromEntries(new FormData(event.target).entries());
+        alert('Listing submitted for review under ' + payload.tier + '.');
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

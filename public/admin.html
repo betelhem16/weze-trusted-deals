@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEZE Admin Dashboard</title>
+    <style>
+      :root {
+        --bg: #f3f7ff;
+        --panel: rgba(255, 255, 255, 0.92);
+        --panel-alt: #f8fbff;
+        --line: #dfe9f5;
+        --text: #122236;
+        --muted: #5c6d85;
+        --primary: #0f172a;
+        --primary-soft: #e6edf9;
+        --accent: #31b478;
+        --accent-soft: #eafaf2;
+        --warning: #f59e0b;
+        --danger: #dc2626;
+        --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin:0; font-family: Inter, "Segoe UI", Arial, sans-serif; background: radial-gradient(circle at top left, rgba(64,120,255,0.08), transparent 25%), linear-gradient(180deg, #eef5ff 0%, var(--bg) 100%); color: var(--text); }
+      .container { max-width: 1280px; margin:0 auto; padding:24px 20px 60px; }
+      .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; background: rgba(255,255,255,0.82); border:1px solid var(--line); border-radius:18px; padding:16px 20px; box-shadow: var(--shadow); position: sticky; top: 12px; z-index: 10; backdrop-filter: blur(12px); }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:0.04em; }
+      .logo { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background: linear-gradient(135deg,#0f172a,#254a8b); color:#fff; box-shadow: 0 12px 20px rgba(15,23,42,0.18); }
+      .nav { display:flex; gap:16px; color:var(--muted); flex-wrap:wrap; }
+      .nav a { padding:8px 10px; border-radius:10px; }
+      .nav a:hover { background: var(--panel-alt); color: var(--text); }
+      .primary-btn, .secondary-btn { border:none; border-radius:12px; padding:11px 16px; font-weight:700; cursor:pointer; transition: transform 0.2s ease; }
+      .primary-btn { background: linear-gradient(135deg, #0f172a, #1e3a8a); color:white; box-shadow: 0 12px 20px rgba(15,23,42,0.18); }
+      .secondary-btn { background: var(--primary-soft); color: var(--primary); }
+      .primary-btn:hover, .secondary-btn:hover { transform: translateY(-1px); }
+      .hero { display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; margin-top: 28px; }
+      .panel { background: var(--panel); border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow: var(--shadow); }
+      .kicker { display:inline-block; padding:8px 12px; border-radius:999px; background: var(--accent-soft); color: #0f8c5b; font-size:12px; font-weight:800; text-transform: uppercase; letter-spacing: 0.05em; }
+      h1 { font-size: clamp(2.2rem, 3vw, 3.3rem); margin: 16px 0 14px; }
+      .lead { color: var(--muted); line-height: 1.7; }
+      .metrics { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; margin-top: 22px; }
+      .metric-box { border:1px solid var(--line); background:#f8fafc; border-radius:16px; padding:16px; }
+      .metric-box small { display:block; color:var(--muted); }
+      .metric-box strong { display:block; margin-top:8px; font-size:1.6rem; }
+      .section-header { display:flex; justify-content:space-between; align-items:center; margin: 34px 0 18px; }
+      .section-header h2 { margin:0; }
+      .table-wrap { overflow:auto; }
+      table { width:100%; border-collapse: collapse; }
+      th, td { text-align:left; padding:12px 10px; border-bottom: 1px solid var(--line); }
+      th { color:var(--muted); }
+      .status-pill { display:inline-block; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+      .status-real { background:#dcfce7; color:#166534; }
+      .status-review { background:#fef3c7; color:#92400e; }
+      .status-pending { background:#e0f2fe; color:#075985; }
+      .two-col { display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; margin-top: 28px; }
+      .checklist { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:10px; }
+      .checklist li { background:#f8fafc; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+      @media (max-width: 900px) { .hero, .two-col, .metrics { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand"><div class="logo">W</div><span>WEZE</span></div>
+        <nav class="nav">
+          <a href="/index.html">Home</a>
+          <a href="/buyer.html">Buyer</a>
+          <a href="/merchant.html">Merchant</a>
+          <a href="/admin.html">Admin</a>
+        </nav>
+        <button class="primary-btn" onclick="window.location.href='/merchant.html'">Merchant view</button>
+      </header>
+
+      <section class="hero">
+        <div class="panel">
+          <span class="kicker">Admin control</span>
+          <h1>Operate the trust layer across merchants, payments, and delivery evidence.</h1>
+          <p class="lead">The admin board is not the storefront. It is the operational control room: merchant tiers, escrow states, packaging proof, and dispute oversight.</p>
+          <div class="metrics">
+            <div class="metric-box"><small>Total volume</small><strong>ETB 1.8M</strong></div>
+            <div class="metric-box"><small>Open disputes</small><strong>3</strong></div>
+            <div class="metric-box"><small>Tier 1 checks</small><strong>11</strong></div>
+            <div class="metric-box"><small>Tier 2 live</small><strong>27</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Trust controls</h3>
+          <ul class="checklist">
+            <li>Merchant tier assignment</li>
+            <li>Escrow amount holds</li>
+            <li>Courier delivery proof</li>
+            <li>OTP release authorisation</li>
+            <li>Refund / dispute decisions</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2>Merchant and device oversight</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Merchant</th>
+                <th>Tier</th>
+                <th>Items</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Abebe Electronics</td><td>Tier 2</td><td>12</td><td><span class="status-pill status-real">approved</span></td></tr>
+              <tr><td>Selam Phone Hub</td><td>Tier 1</td><td>5</td><td><span class="status-pill status-review">review</span></td></tr>
+              <tr><td>Zenith Mobile</td><td>Tier 2</td><td>8</td><td><span class="status-pill status-pending">pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <div class="section-header" style="margin-top:0;">
+            <h2>Policy checks</h2>
+          </div>
+          <ul class="checklist">
+            <li>Proof-of-packaging must include IMEI and clear packaging sequence</li>
+            <li>Tier 1 items must route to hub before release</li>
+            <li>Tier 2 items require escrow hold and OTP unlock</li>
+            <li>Refund only after failed hub inspection or verified delivery defect</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

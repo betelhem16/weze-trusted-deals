@@ -1,0 +1,17 @@
+{
+  "name": "weze-mvp",
+  "version": "1.0.0",
+  "description": "WEZE pilot escrow MVP for Addis Ababa smartphone trading",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}
